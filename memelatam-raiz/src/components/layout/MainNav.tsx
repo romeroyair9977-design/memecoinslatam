@@ -10,6 +10,7 @@ interface Group { id: string; label: string; items: Item[] }
 const LINKS: Item[] = [
   { href: '/tendencias-x', label: 'Tendencias en X' },
   { href: '/#dashboard', label: 'Dashboard' },
+  { href: '/wallet', label: 'Mi wallet' },
 ];
 
 const GROUPS: Group[] = [
@@ -17,7 +18,6 @@ const GROUPS: Group[] = [
     id: 'mercado',
     label: 'Mercado',
     items: [
-      { href: '/fomo', label: 'FOMO en vivo' },
       { href: '/scan', label: 'Ranking de memecoins' },
       { href: '/ballenas', label: 'Ballenas' },
       { href: '/potencial', label: 'Potencial x10 · x100 · x1000' },
