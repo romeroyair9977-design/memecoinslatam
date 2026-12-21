@@ -11,6 +11,8 @@ const LINKS: Item[] = [
   { href: '/tendencias-x', label: 'Tendencias en X' },
   { href: '/#dashboard', label: 'Dashboard' },
   { href: '/wallet', label: 'Mi wallet' },
+  { href: '/demo', label: 'Practicar' },
+  { href: '/academia', label: 'Academia' },
 ];
 
 const GROUPS: Group[] = [
@@ -18,7 +20,7 @@ const GROUPS: Group[] = [
     id: 'mercado',
     label: 'Mercado',
     items: [
-      { href: '/scan', label: 'Ranking de memecoins' },
+      { href: '/scan', label: 'Descubrir' },
       { href: '/ballenas', label: 'Ballenas' },
       { href: '/potencial', label: 'Potencial x10 · x100 · x1000' },
     ],

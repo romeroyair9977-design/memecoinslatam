@@ -77,7 +77,7 @@ export function SendForm({ from, sol, usdc, onDone }: { from: string; sol: numbe
       <p className="text-sm text-muted">Para retirar a Binance, copia ahí tu dirección de depósito de <b>{asset}</b> en la red <b>Solana</b> y pégala abajo. También sirve para enviar a otra wallet.</p>
       <div className="flex gap-2">
         {(['USDC', 'SOL'] as const).map((a) => (
-          <button key={a} onClick={() => setAsset(a)} className={`rounded border px-3 py-1 ${asset === a ? 'border-accent text-accent' : 'border-line'}`}>{a}</button>
+          <button key={a} onClick={() => setAsset(a)} className={`rounded border px-3 py-1 ${asset === a ? 'border-brand text-brand' : 'border-line'}`}>{a}</button>
         ))}
       </div>
       <input value={to} onChange={(e) => setTo(e.target.value)} placeholder="Dirección de destino (Solana)" className="w-full rounded border border-line bg-transparent px-3 py-2" />
@@ -85,7 +85,7 @@ export function SendForm({ from, sol, usdc, onDone }: { from: string; sol: numbe
         <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" placeholder={`Monto en ${asset}`} className="flex-1 rounded border border-line bg-transparent px-3 py-2" />
         <button className="rounded border border-line px-3" onClick={() => setAmount(String(max))}>Máx.</button>
       </div>
-      <button disabled={busy} onClick={send} className="w-full rounded bg-accent px-4 py-2 font-semibold text-bg disabled:opacity-60">{busy ? 'Enviando…' : 'Enviar'}</button>
+      <button disabled={busy} onClick={send} className="w-full rounded bg-brand px-4 py-2 font-semibold text-bg disabled:opacity-60">{busy ? 'Enviando…' : 'Enviar'}</button>
       {msg && <p className="text-sm" role="status">{msg}</p>}
     </div>
   );

@@ -1,25 +1,22 @@
-MemeLatam - Paso 1 + Paso 2 + arreglo del error de Netlify (PAQUETE COMPLETO)
+MemeLatam - ENTREGA C (acumulada): wallet + depósito + práctica demo + Academia + botón Depositar
 
-POR QUÉ FALLÓ NETLIFY
-Faltaban en package.json tres librerías de Solana (@solana/kit, @solana-program/system, @solana-program/token).
-Este paquete trae el package.json y el package-lock.json correctos.
-Comprobé que el proyecto compila completo con estos archivos (solo simulé las fuentes de Google, que mi entorno no puede descargar).
+Este zip incluye TODO lo nuevo desde tu proyecto original (pasos 1 y 2 + esta entrega). Reemplaza el paquete anterior.
+Comprobé que el proyecto compila completo (solo simulé las fuentes de Google, que mi entorno no descarga).
 
-PASOS EN ORDEN
-A. ANTES de subir, en Netlify > Site configuration > Environment variables, agrega (valores tuyos):
-   HELIUS_API_KEY, NEXT_PUBLIC_PRIVY_APP_ID, PRIVY_APP_SECRET
-   (y las de Supabase que ya tenías: no las borres)
-B. En Supabase > SQL Editor: pega y ejecuta supabase/migrations/0007_wallets.sql
-C. En Privy > Domains: agrega https://veltrixcolombia.com y tu dirección de Netlify (algo.netlify.app)
-D. En GitHub: entra a la carpeta memelatam-raiz (la misma que ya tienes) > Add file > Upload files.
-   Arrastra el CONTENIDO de este zip descomprimido (las carpetas src y supabase y los archivos package.json,
-   package-lock.json, .env.example). NO subas el zip, ni LEEME.txt, ni tu .env.local.
-   Si pregunta por reemplazar, di que sí. Pulsa "Commit changes".
-E. Netlify se publica solo. Si no, Deploys > Trigger deploy > "Clear cache and deploy site".
+QUÉ CAMBIA
+- Botón "Depositar" siempre visible en la barra de arriba cuando estás con sesión.
+- Menú: "Ranking de memecoins" ahora es "Descubrir"; nuevos enlaces "Practicar" y "Academia".
+- En la página de cada token: panel "Practicar con saldo demo" (US$ 1.000 virtuales, comisión 1% y deslizamiento simulado).
+- /demo: tu portafolio demo. /academia: 6 lecciones cortas con pregunta.
+- Colores de los botones de /wallet corregidos (antes no se veían).
 
-IMPORTANTE
-- NO cambies el nombre de la carpeta memelatam-raiz. Netlify la usa como "Base directory". Si algún día la renombras,
-  actualiza Base directory en Netlify > Site configuration > Build & deploy.
-- Las variables que empiezan con NEXT_PUBLIC_ se leen al construir: si las cambias, haz un nuevo deploy.
-- Tu repositorio es PÚBLICO: no subas llaves ni archivos .env nunca.
-- /wallet mueve dinero real. Prueba primero con 1 o 2 USDC antes de promocionarla.
+ORDEN (importante)
+1. SUPABASE > SQL Editor: ejecuta primero 0007_wallets.sql y luego 0008_demo.sql (carpeta supabase/migrations). Si ya ejecutaste 0007, solo 0008.
+2. NETLIFY > Environment variables (ya las tienes): NEXT_PUBLIC_PRIVY_APP_ID, PRIVY_APP_SECRET, HELIUS_API_KEY y las de Supabase.
+3. GITHUB: entra a la carpeta memelatam-raiz > Add file > Upload files. Arrastra el CONTENIDO de este zip (carpetas src y supabase,
+   y los archivos package.json, package-lock.json, .env.example). NO subes este LEEME ni el .zip. Commit changes.
+4. Netlify publica solo. Si no: Deploys > Trigger deploy > Clear cache and deploy site.
+5. PRUEBA: crea la cuenta, abre cualquier token y compra con el saldo demo; mira /demo y /academia; abre /wallet.
+
+NO CAMBIES el nombre de la carpeta memelatam-raiz.
+Tu repositorio es público: nunca subas llaves ni archivos .env.

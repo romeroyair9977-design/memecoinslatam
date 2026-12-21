@@ -61,7 +61,7 @@ function Inner({ email }: { email: string | null }) {
     return (
       <div className="space-y-3 rounded border border-line p-4">
         <p>Activa tu wallet con tu correo{email ? <> (<b>{email}</b>)</> : null}. Te enviaremos un código.</p>
-        <button className="rounded bg-accent px-4 py-2 font-semibold text-bg" onClick={() => login({ loginMethods: ['email'], ...(email ? { prefill: { type: 'email', value: email } } : {}) })}>
+        <button className="rounded bg-brand px-4 py-2 font-semibold text-bg" onClick={() => login({ loginMethods: ['email'], ...(email ? { prefill: { type: 'email', value: email } } : {}) })}>
           Activar mi wallet
         </button>
       </div>
@@ -83,7 +83,7 @@ function Inner({ email }: { email: string | null }) {
           <Addr title="Depositar (Solana)" note="Desde Binance, otro exchange o cualquier wallet: elige la red «Solana» y envía USDC (y un poco de SOL para comisiones). Solo esta red." value={addrs.solana} />
           {addrs.solana && bal && <SendForm from={addrs.solana} sol={bal.sol} usdc={bal.usdc} onDone={() => void loadBal()} />}
           <div className="rounded border border-line p-4 text-sm text-muted">
-            <b className="text-text">Base y Ethereum: próximamente.</b> No envíes fondos por esas redes todavía: aún no podemos operarlos desde aquí.
+            <b className="text-ink">Base y Ethereum: próximamente.</b> No envíes fondos por esas redes todavía: aún no podemos operarlos desde aquí.
           </div>
           <div className="rounded border border-line p-4 text-sm">
             <b>Tus llaves son tuyas.</b> Puedes exportarlas a Phantom u otra wallet cuando quieras.

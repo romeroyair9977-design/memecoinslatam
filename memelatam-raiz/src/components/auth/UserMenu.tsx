@@ -33,6 +33,7 @@ export function UserMenu() {
         <span aria-label={`${user.points_balance} ${LATAM.symbol}`}>{user.points_balance.toLocaleString('es')}</span>
         <span className="hidden text-xs font-normal sm:inline">{LATAM.symbol}</span>
       </Link>
+      <Link href="/wallet" className="rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-bg hover:bg-brand-dim">Depositar</Link>
       <NotificationsBell />
       <Link href={`/perfil/${user.username}`} className="hidden max-w-[9rem] truncate rounded-lg border border-line px-3 py-1.5 text-sm hover:border-brand/60 sm:block">@{user.username}</Link>
       <button
