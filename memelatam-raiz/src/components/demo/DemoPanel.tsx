@@ -16,7 +16,12 @@ export function DemoPanel({ chain, address, symbol, loggedIn }: { chain: string;
     const r = await fetch('/api/demo/portfolio', { cache: 'no-store' });
     if (r.ok) setPf(await r.json());
   }, []);
-  useEffect(() => { if (loggedIn) void load(); }, [loggedIn, load]);
+  useEffect(() => {
+    if (!loggedIn) return;
+    void load();
+    const t = setInterval(() => { if (!document.hidden) void load(); }, 10000);
+    return () => clearInterval(t);
+  }, [loggedIn, load]);
 
   async function trade(body: { side: 'buy' | 'sell'; usd?: number; pct?: number }) {
     setBusy(true); setMsg(null);
@@ -25,6 +30,7 @@ export function DemoPanel({ chain, address, symbol, loggedIn }: { chain: string;
     setMsg(j.ok ? `${body.side === 'buy' ? 'Compra' : 'Venta'} demo ejecutada a ${j.price?.toPrecision(4)} por unidad.` : j.error ?? 'No se pudo operar.');
     setBusy(false);
     await load();
+    window.dispatchEvent(new Event('ml:balance'));
   }
 
   const mine = pf?.positions.find((p) => p.mint === address && p.chain === chain);
@@ -39,7 +45,19 @@ export function DemoPanel({ chain, address, symbol, loggedIn }: { chain: string;
         <p className="mt-2 text-sm text-muted">Entra para recibir US$ 1.000 virtuales y practicar con este token. <Link className="text-brand underline" href={`/login?next=${encodeURIComponent(`/token/${address}?chain=${chain}`)}`}>Iniciar sesión</Link></p>
       ) : (
         <>
-          <p className="mt-1 text-sm text-muted">Saldo demo: <b className="text-ink">{pf ? usd(pf.cash) : '…'}</b>{mine && <> · Tienes {mine.qty.toPrecision(4)} {symbol} ({mine.value != null ? usd(mine.value) : '—'}{mine.pnl != null && <span className={mine.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}> {mine.pnl >= 0 ? '+' : ''}{usd(mine.pnl)}</span>})</>}</p>
+          <p className="mt-1 text-sm text-muted">Saldo demo: <b className="text-ink">{pf ? usd(pf.cash) : '…'}</b></p>
+          {mine && (
+            <div className="mt-3 rounded-lg border border-line p-3" aria-label="Tu operación abierta">
+              <p className="text-sm text-muted">Metiste {usd(mine.qty * mine.avgCost)} en {symbol}. Ahora vale <b className="text-ink">{mine.value != null ? usd(mine.value) : '—'}</b></p>
+              {mine.pnl != null && (
+                <p className={`text-2xl font-bold ${mine.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                  {mine.pnl >= 0 ? 'Ganas +' : 'Pierdes '}{usd(Math.abs(mine.pnl))} ({((mine.pnl / (mine.qty * mine.avgCost)) * 100).toFixed(1)}%)
+                </p>
+              )}
+              <button disabled={busy} onClick={() => trade({ side: 'sell', pct: 1 })} className="mt-2 w-full rounded-lg bg-red-500/20 py-2 font-semibold text-red-300 disabled:opacity-50">Salirme ahora (vender todo)</button>
+              <p className="mt-1 text-xs text-muted">Estimado antes de la comisión y el deslizamiento de venta. Se actualiza cada 10 segundos.</p>
+            </div>
+          )}
           <div className="mt-3 flex flex-wrap gap-2">
             {[10, 50, 100, 250].map((v) => (
               <button key={v} disabled={busy} onClick={() => trade({ side: 'buy', usd: v })} className="rounded-lg bg-emerald-500/20 px-3 py-1.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/30 disabled:opacity-50">Comprar ${v}</button>

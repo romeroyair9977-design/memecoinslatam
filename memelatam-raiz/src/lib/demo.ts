@@ -11,9 +11,13 @@ export type Portfolio = { cash: number; positions: Position[]; equity: number; t
 async function ensureAccount(userId: string) {
   const db = createAdminSupabase();
   if (!db) throw new Error('Servidor sin service_role');
-  await db.from('demo_accounts').upsert({ user_id: userId }, { onConflict: 'user_id', ignoreDuplicates: true });
-  const { data } = await db.from('demo_accounts').select('cash_usd').eq('user_id', userId).single();
-  return { db, cash: Number(data?.cash_usd ?? DEMO_START) };
+  const up = await db.from('demo_accounts').upsert({ user_id: userId }, { onConflict: 'user_id', ignoreDuplicates: true });
+  const { data, error } = await db.from('demo_accounts').select('cash_usd').eq('user_id', userId).single();
+  if (up.error || error || !data) {
+    console.error('demo_accounts', up.error ?? error);
+    throw new Error(`Cuenta demo: ${(up.error ?? error)?.message ?? 'sin datos'}`);
+  }
+  return { db, cash: Number(data.cash_usd) };
 }
 
 function holdings(trades: Trade[]) {
@@ -80,7 +84,8 @@ export async function executeTrade(userId: string, a: { chain: string; mint: str
     newCash = cash + gross - fee;
     row = { chain: a.chain, mint: a.mint, symbol, side: 'sell', price_usd: execPrice, qty, usd: gross, fee_usd: fee };
   }
-  const { data: upd } = await db.from('demo_accounts').update({ cash_usd: newCash }).eq('user_id', userId).eq('cash_usd', cash).select('user_id');
+  const { data: upd, error: updError } = await db.from('demo_accounts').update({ cash_usd: newCash }).eq('user_id', userId).eq('cash_usd', cash).select('user_id');
+  if (updError) return { ok: false as const, error: `No se pudo actualizar el saldo demo: ${updError.message}` };
   if (!upd?.length) return { ok: false as const, error: 'Se movió tu saldo mientras operabas. Intenta de nuevo.' };
   const { error } = await db.from('demo_trades').insert({ user_id: userId, ...row });
   if (error) { await db.from('demo_accounts').update({ cash_usd: cash }).eq('user_id', userId); return { ok: false as const, error: 'No se pudo registrar la operación.' }; }

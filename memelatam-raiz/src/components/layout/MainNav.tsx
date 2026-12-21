@@ -20,7 +20,8 @@ const GROUPS: Group[] = [
     id: 'mercado',
     label: 'Mercado',
     items: [
-      { href: '/scan', label: 'Descubrir' },
+      { href: '/explorar', label: 'Descubrir' },
+      { href: '/scan', label: 'Análisis Veltrix' },
       { href: '/ballenas', label: 'Ballenas' },
       { href: '/potencial', label: 'Potencial x10 · x100 · x1000' },
     ],
@@ -29,6 +30,9 @@ const GROUPS: Group[] = [
     id: 'comunidad',
     label: 'Comunidad',
     items: [
+      { href: '/tesis', label: 'Tesis' },
+      { href: '/notificaciones', label: 'Notificaciones' },
+      { href: '/configuracion', label: 'Configuración' },
       { href: '/comunidad', label: 'Chat y comunidades' },
       { href: '/predictores', label: 'Predictores' },
       { href: '/actividad', label: 'Actividad' },

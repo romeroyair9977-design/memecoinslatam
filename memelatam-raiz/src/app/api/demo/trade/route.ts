@@ -14,7 +14,8 @@ export async function POST(req: Request) {
   try {
     const r = await executeTrade(data.user.id, { chain: b.chain, mint: b.mint, side: b.side, usd: b.usd, pct: b.pct });
     return NextResponse.json(r, { status: r.ok ? 200 : 400 });
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Error del servidor. Intenta de nuevo.' }, { status: 500 });
+  } catch (e) {
+    console.error('demo trade', e);
+    return NextResponse.json({ ok: false, error: e instanceof Error && e.message.startsWith('Cuenta demo') ? e.message : 'Error del servidor. Intenta de nuevo.' }, { status: 500 });
   }
 }

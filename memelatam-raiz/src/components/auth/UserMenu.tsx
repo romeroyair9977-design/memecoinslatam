@@ -6,6 +6,7 @@ import { LogOut, Zap } from 'lucide-react';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import { LATAM } from '@/lib/latam';
 import { NotificationsBell } from '@/components/latam/NotificationsBell';
+import { HeaderBalance } from './HeaderBalance';
 import { useUser } from './UserProvider';
 
 /** Sesión del header: balance de $LATAM, notificaciones, perfil y salir. */
@@ -33,7 +34,7 @@ export function UserMenu() {
         <span aria-label={`${user.points_balance} ${LATAM.symbol}`}>{user.points_balance.toLocaleString('es')}</span>
         <span className="hidden text-xs font-normal sm:inline">{LATAM.symbol}</span>
       </Link>
-      <Link href="/wallet" className="rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-bg hover:bg-brand-dim">Depositar</Link>
+      <HeaderBalance />
       <NotificationsBell />
       <Link href={`/perfil/${user.username}`} className="hidden max-w-[9rem] truncate rounded-lg border border-line px-3 py-1.5 text-sm hover:border-brand/60 sm:block">@{user.username}</Link>
       <button
