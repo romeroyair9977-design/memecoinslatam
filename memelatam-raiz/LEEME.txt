@@ -1,12 +1,25 @@
-MemeLatam - Paso 1: wallet integrada (Privy)
+MemeLatam - Paso 1 + Paso 2 + arreglo del error de Netlify (PAQUETE COMPLETO)
 
-1. Copia estas carpetas y archivos ENCIMA de tu proyecto (te preguntará si reemplaza: di que sí).
-   OJO con .env.example: es solo la plantilla, no tu .env real. Si prefieres, abre el nuevo y copia
-   a mano las dos líneas de Privy a tu .env.local.
-2. En tu .env.local agrega:
-   NEXT_PUBLIC_PRIVY_APP_ID=  (el App ID de tu app en Privy)
-   PRIVY_APP_SECRET=          (el App Secret de Privy. Solo en .env.local y en las variables del hosting)
-3. En la terminal, dentro del proyecto:  npm install
-4. En Supabase > SQL Editor, pega y ejecuta supabase/migrations/0007_wallets.sql
-5. npm run dev  y abre http://localhost:3000/wallet  (inicia sesión primero)
-6. En Privy > Domains, confirma que están localhost:3000 y tu dominio.
+POR QUÉ FALLÓ NETLIFY
+Faltaban en package.json tres librerías de Solana (@solana/kit, @solana-program/system, @solana-program/token).
+Este paquete trae el package.json y el package-lock.json correctos.
+Comprobé que el proyecto compila completo con estos archivos (solo simulé las fuentes de Google, que mi entorno no puede descargar).
+
+PASOS EN ORDEN
+A. ANTES de subir, en Netlify > Site configuration > Environment variables, agrega (valores tuyos):
+   HELIUS_API_KEY, NEXT_PUBLIC_PRIVY_APP_ID, PRIVY_APP_SECRET
+   (y las de Supabase que ya tenías: no las borres)
+B. En Supabase > SQL Editor: pega y ejecuta supabase/migrations/0007_wallets.sql
+C. En Privy > Domains: agrega https://veltrixcolombia.com y tu dirección de Netlify (algo.netlify.app)
+D. En GitHub: entra a la carpeta memelatam-raiz (la misma que ya tienes) > Add file > Upload files.
+   Arrastra el CONTENIDO de este zip descomprimido (las carpetas src y supabase y los archivos package.json,
+   package-lock.json, .env.example). NO subas el zip, ni LEEME.txt, ni tu .env.local.
+   Si pregunta por reemplazar, di que sí. Pulsa "Commit changes".
+E. Netlify se publica solo. Si no, Deploys > Trigger deploy > "Clear cache and deploy site".
+
+IMPORTANTE
+- NO cambies el nombre de la carpeta memelatam-raiz. Netlify la usa como "Base directory". Si algún día la renombras,
+  actualiza Base directory en Netlify > Site configuration > Build & deploy.
+- Las variables que empiezan con NEXT_PUBLIC_ se leen al construir: si las cambias, haz un nuevo deploy.
+- Tu repositorio es PÚBLICO: no subas llaves ni archivos .env nunca.
+- /wallet mueve dinero real. Prueba primero con 1 o 2 USDC antes de promocionarla.
