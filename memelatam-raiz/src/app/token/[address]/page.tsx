@@ -1,3 +1,4 @@
+import { PlatformHolders } from '@/components/token/PlatformHolders';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AlertTriangle, CheckCircle2, Info, ShieldAlert } from 'lucide-react';
@@ -144,6 +145,13 @@ export default async function TokenPage({ params, searchParams }: Props) {
         <LivePrice />
       </header>
 
+      {/* Gráfico primero, con la compra al lado */}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <ChartPanel chain={p.chainId} pairAddress={p.pairAddress} tokenAddress={t.address} symbol={t.symbol} />
+        <DemoPanel chain={t.chain} address={t.address} symbol={t.symbol} loggedIn={!!me} />
+      </div>
+      <PlatformHolders chain={t.chain} address={t.address} />
+
       {t.alternativeChains.length > 0 && (
         <p className="rounded-lg border border-line bg-panel p-3 text-sm text-muted">
           Esta dirección también existe en otras redes:{' '}
@@ -185,11 +193,6 @@ export default async function TokenPage({ params, searchParams }: Props) {
       <Section title="¿Quién está detrás?">
         <TeamCard chain={t.chain} address={t.address} />
       </Section>
-
-      {/* Gráfico de velas en vivo (con DexScreener como respaldo) */}
-      <DemoPanel chain={t.chain} address={t.address} symbol={t.symbol} loggedIn={!!me} />
-
-      <ChartPanel chain={p.chainId} pairAddress={p.pairAddress} tokenAddress={t.address} symbol={t.symbol} />
 
       <PotentialCard symbol={t.symbol} score={pot.score} tier={pot.tier} reasons={pot.reasons} calls={calls} />
 

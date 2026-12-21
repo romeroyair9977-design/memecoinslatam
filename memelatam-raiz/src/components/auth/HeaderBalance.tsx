@@ -42,18 +42,20 @@ export function HeaderBalance() {
   function change(m: Mode) {
     setMode(m);
     try { localStorage.setItem('ml:mode', m); } catch {}
+    window.dispatchEvent(new Event('ml:prefs'));
   }
 
   return (
-    <div className="flex items-center gap-1.5">
-      <div className="rounded-lg border border-line px-2 py-0.5 text-right leading-tight">
-        <p className="whitespace-nowrap text-sm font-bold">{value == null ? '—' : hide ? '••••' : fmt(value)}</p>
-        <select value={mode} onChange={(e) => change(e.target.value as Mode)} aria-label="Tipo de cuenta" className="bg-panel text-xs text-muted">
-          <option value="real">Cuenta real</option>
-          <option value="demo">Cuenta demo</option>
-        </select>
+    <div className="flex items-center gap-2">
+      <div className="rounded-xl border border-line bg-panel px-2 py-1">
+        <div className="flex gap-1" role="group" aria-label="Tipo de cuenta">
+          {(['real', 'demo'] as const).map((m) => (
+            <button key={m} onClick={() => change(m)} aria-pressed={mode === m} className={`rounded-md px-2 text-xs font-bold ${mode === m ? (m === 'real' ? 'bg-emerald-400 text-bg' : 'bg-sky-400 text-bg') : 'text-muted'}`}>{m === 'real' ? 'Real' : 'Demo'}</button>
+          ))}
+        </div>
+        <p className="whitespace-nowrap text-center text-base font-extrabold">{value == null ? '—' : hide ? '••••' : fmt(value)}</p>
       </div>
-      <Link href={mode === 'demo' ? '/demo' : '/wallet'} className="rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-bg hover:bg-brand-dim">
+      <Link href={mode === 'demo' ? '/demo' : '/wallet'} className="rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-extrabold text-bg hover:bg-emerald-300">
         {mode === 'demo' ? 'Practicar' : 'Depositar'}
       </Link>
     </div>

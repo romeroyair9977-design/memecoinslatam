@@ -11,6 +11,7 @@ export function DemoPanel({ chain, address, symbol, loggedIn }: { chain: string;
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [custom, setCustom] = useState('');
+  const [tab, setTab] = useState<'buy' | 'sell'>('buy');
 
   const load = useCallback(async () => {
     const r = await fetch('/api/demo/portfolio', { cache: 'no-store' });
@@ -54,23 +55,36 @@ export function DemoPanel({ chain, address, symbol, loggedIn }: { chain: string;
                   {mine.pnl >= 0 ? 'Ganas +' : 'Pierdes '}{usd(Math.abs(mine.pnl))} ({((mine.pnl / (mine.qty * mine.avgCost)) * 100).toFixed(1)}%)
                 </p>
               )}
-              <button disabled={busy} onClick={() => trade({ side: 'sell', pct: 1 })} className="mt-2 w-full rounded-lg bg-red-500/20 py-2 font-semibold text-red-300 disabled:opacity-50">Salirme ahora (vender todo)</button>
               <p className="mt-1 text-xs text-muted">Estimado antes de la comisión y el deslizamiento de venta. Se actualiza cada 10 segundos.</p>
             </div>
           )}
-          <div className="mt-3 flex flex-wrap gap-2">
-            {[10, 50, 100, 250].map((v) => (
-              <button key={v} disabled={busy} onClick={() => trade({ side: 'buy', usd: v })} className="rounded-lg bg-emerald-500/20 px-3 py-1.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/30 disabled:opacity-50">Comprar ${v}</button>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {(['buy', 'sell'] as const).map((k) => (
+              <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k} className={`rounded-lg py-2 font-bold ${tab !== k ? 'border border-line text-muted' : k === 'buy' ? 'bg-emerald-400 text-bg' : 'bg-red-400 text-bg'}`}>{k === 'buy' ? 'Compra' : 'Venta'}</button>
             ))}
-            <input value={custom} onChange={(e) => setCustom(e.target.value)} inputMode="decimal" placeholder="Otro monto" aria-label="Otro monto en dólares" className="w-28 rounded-lg border border-line bg-transparent px-2 py-1.5 text-sm" />
-            <button disabled={busy || !(Number(custom) >= 1)} onClick={() => trade({ side: 'buy', usd: Number(custom) })} className="rounded-lg border border-line px-3 py-1.5 text-sm disabled:opacity-50">Comprar</button>
           </div>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {[0.25, 0.5, 1].map((p) => (
-              <button key={p} disabled={busy || !mine} onClick={() => trade({ side: 'sell', pct: p })} className="rounded-lg bg-red-500/20 px-3 py-1.5 text-sm font-semibold text-red-300 hover:bg-red-500/30 disabled:opacity-40">Vender {p * 100}%</button>
-            ))}
-            <Link href="/demo" className="ml-auto self-center text-sm text-brand underline">Mi portafolio demo</Link>
-          </div>
+          {tab === 'buy' ? (
+            <div className="mt-3 space-y-2">
+              <input value={custom} onChange={(e) => setCustom(e.target.value)} inputMode="decimal" placeholder="$0" aria-label="Cantidad en dólares" className="w-full rounded-lg border border-line bg-transparent px-3 py-3 text-2xl font-bold" />
+              <div className="grid grid-cols-4 gap-2">
+                {[10, 100, 500, 1000].map((v) => (
+                  <button key={v} onClick={() => setCustom(String(v))} className="rounded-lg border border-line py-1.5 text-sm font-bold">${v}</button>
+                ))}
+              </div>
+              <button disabled={busy || !(Number(custom) >= 1)} onClick={() => trade({ side: 'buy', usd: Number(custom) })} className="w-full rounded-lg bg-emerald-400 py-3 font-extrabold text-bg disabled:opacity-40">Comprar {symbol}</button>
+            </div>
+          ) : (
+            <div className="mt-3 space-y-2">
+              <p className="text-sm text-muted">{mine ? '¿Cuánto quieres retirar de tu posición?' : 'Todavía no tienes este token.'}</p>
+              <div className="grid grid-cols-4 gap-2">
+                {[0.1, 0.2, 0.5, 0.8].map((v) => (
+                  <button key={v} disabled={busy || !mine} onClick={() => trade({ side: 'sell', pct: v })} className="rounded-lg bg-red-500/20 py-2 font-bold text-red-300 disabled:opacity-40">{v * 100}%</button>
+                ))}
+              </div>
+              <button disabled={busy || !mine} onClick={() => trade({ side: 'sell', pct: 1 })} className="w-full rounded-lg bg-red-400 py-3 font-extrabold text-bg disabled:opacity-40">Retirar todo (100%)</button>
+            </div>
+          )}
+          <Link href="/demo" className="mt-3 block text-sm text-brand underline">Mi portafolio demo</Link>
           {msg && <p className="mt-2 text-sm" role="status">{msg}</p>}
         </>
       )}

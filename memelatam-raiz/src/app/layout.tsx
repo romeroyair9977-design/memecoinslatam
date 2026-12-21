@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
+import { Nunito } from 'next/font/google';
 import Script from 'next/script';
 import { UserProvider } from '@/components/auth/UserProvider';
 import { Header } from '@/components/layout/Header';
@@ -8,8 +8,8 @@ import { JobPinger } from '@/components/jobs/JobPinger';
 import { ADSENSE, PARENT, SITE } from '@/lib/config';
 import './globals.css';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const body = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const display = Nunito({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const body = Nunito({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

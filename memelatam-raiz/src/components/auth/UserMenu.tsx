@@ -36,14 +36,20 @@ export function UserMenu() {
       </Link>
       <HeaderBalance />
       <NotificationsBell />
-      <Link href={`/perfil/${user.username}`} className="hidden max-w-[9rem] truncate rounded-lg border border-line px-3 py-1.5 text-sm hover:border-brand/60 sm:block">@{user.username}</Link>
-      <button
-        onClick={async () => { await getBrowserSupabase()?.auth.signOut(); await refresh(); router.refresh(); }}
-        aria-label="Cerrar sesión"
-        className="rounded-lg p-2 text-muted hover:text-ink"
-      >
-        <LogOut className="h-4 w-4" />
-      </button>
+      <details className="relative" key={pathname}>
+        <summary className="max-w-[9rem] cursor-pointer list-none truncate rounded-lg border border-line px-3 py-1.5 text-sm hover:border-brand/60">@{user.username}</summary>
+        <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-line bg-panel p-1 shadow-lg">
+          {[[`/perfil/${user.username}`, 'Tu perfil'], ['/configuracion', 'Configuración'], ['/notificaciones', 'Notificaciones'], ['/wallet', 'Mi wallet'], ['/demo', 'Portafolio demo'], ['/tesis', 'Tesis']].map(([href, label]) => (
+            <Link key={href} href={href} className="block rounded-md px-3 py-2 text-sm hover:bg-panel2">{label}</Link>
+          ))}
+          <button
+            onClick={async () => { await getBrowserSupabase()?.auth.signOut(); await refresh(); router.refresh(); }}
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-300 hover:bg-panel2"
+          >
+            <LogOut className="h-4 w-4" aria-hidden /> Cerrar sesión
+          </button>
+        </div>
+      </details>
     </div>
   );
 }
